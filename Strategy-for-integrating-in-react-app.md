@@ -9,6 +9,15 @@ Install Dependencies: If dds.js and its dependencies are available as npm packag
 Module Loading: Ensure dds.js is loaded and initialized correctly before trying to call its functions. You might need to tweak your bundler's configuration to properly import and use dds.js if it's not in a module format that's directly importable in a React application.
 
 3. Integration with React Components
+Extend the Window Interface for nextPlays
+First, ensure TypeScript is aware of your custom method on the window object. Create a declaration file (e.g., global.d.ts) in your project if you haven't already, and add the following to declare the nextPlays method:
+
+
+// global.d.ts<br>
+`interface Window {`<br>
+  `nextPlays: (pbn: string, currentHand: string, playedCards: string[]) => { nextPlay: string };`<br>
+`}`<br>
+<br>
 Creating a DDS Wrapper: Create a React hook or a higher-order component that wraps dds.js functionality, making it easy to use within your React components. This wrapper should manage calling dds.js functions and handling their asynchronous nature, if applicable.
 
 State Management: Integrate the DDS calls within your React component's lifecycle or state management logic. If dds.js operations are asynchronous, consider using useState and useEffect hooks to handle data fetching, loading states, and errors.
